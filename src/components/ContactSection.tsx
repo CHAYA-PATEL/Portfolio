@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "GitHub",
-    href: "https://github.com/CHAYA-PATEL",
+    href: "https://github.com/ChhayaPatel47",
     icon: "/img/github.png",
   },
   {
@@ -38,19 +38,58 @@ const SOCIAL_LINKS = [
 
 export default function ContactSection() {
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string>("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!form.name.trim() || !form.email.trim()) {
-      setSubmittedMessage("Please enter your name and email.");
+    if (
+      !form.name.trim() ||
+      !form.email.trim() ||
+      !form.phone.trim() ||
+      !form.description.trim()
+    ) {
+      setSubmittedMessage("Please fill in all fields.");
       return;
     }
 
-    setSubmittedMessage(
-      `Thanks, ${form.name.trim()}! Your message has been recorded.`
-    );
-    setForm(INITIAL_FORM);
+    setIsSubmitting(true);
+    setSubmittedMessage("");
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            phone: form.phone.trim(),
+            message: form.description.trim(),
+            _subject: `New Portfolio Message from ${form.name.trim()}`,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to send message.");
+      }
+
+      setSubmittedMessage(
+        `Thanks, ${form.name.trim()}! Your message has been sent.`
+      );
+      setForm(INITIAL_FORM);
+    } catch {
+      setSubmittedMessage(
+        `Could not send right now. Please email ${PROFILE.email} directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -109,6 +148,7 @@ export default function ContactSection() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               aria-label="Name"
+              required
             />
             <input
               type="email"
@@ -116,14 +156,16 @@ export default function ContactSection() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               aria-label="Email"
+              required
             />
           </div>
           <input
             type="tel"
-            placeholder="Phone Number (optional)"
+            placeholder="Phone Number"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             aria-label="Phone Number"
+            required
           />
           <textarea
             rows={3}
@@ -131,14 +173,17 @@ export default function ContactSection() {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             aria-label="Description"
+            required
           />
           <div className="formActions">
-            <button type="submit">Send Message</button>
             {submittedMessage && (
               <p className="formFeedback" role="status">
                 {submittedMessage}
               </p>
             )}
+            <button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </button>
           </div>
         </form>
       </div>

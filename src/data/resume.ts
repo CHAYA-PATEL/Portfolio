@@ -30,7 +30,7 @@ export const PROFILE = {
   phone: "+91 9321586478",
   email: "chhayapatel7022@gmail.com",
   summary:
-    "Software Developer with over 2 years of experience building and maintaining web applications using Java, Spring Boot, Python, REST APIs, SQL, Gen AI, LLMs, Agentic AI, MySQL and MongoDB. Currently working at NETSPIDER INFOTECH INDIA LIMITED (NIIL), Ghatkopar, Mumbai, contributing to software development and automation using Git, Docker, Hugging Face and AI-assisted development tools including Claude. Contributed to a government welfare portal and a document scanning & verification system. B.Sc. in Information Technology (8.91 CGPA); currently pursuing M.Sc. in Data Science & Artificial Intelligence.",
+    "Software Developer with over 2 years of experience building and maintaining web applications using Java, Spring Boot, Python, REST APIs, SQL, Gen AI, LLMs, Agentic AI, MySQL and MongoDB. Currently working at NETSPIDER INFOTECH INDIA LIMITED (NIIL), Ghatkopar, Mumbai, contributing to software development and automation using Git, Docker, Hugging Face and AI-assisted development tools including Claude. Contributed to a government welfare portal and a document scanning & verification system.",
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [

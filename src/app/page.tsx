@@ -2,9 +2,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Qualifications from "@/components/Qualifications";
 import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
+// import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
@@ -13,9 +12,8 @@ export default function HomePage() {
       <Hero />
       <Qualifications />
       <ExperienceSection />
-      <ProjectsSection />
+      {/* <ProjectsSection /> */}
       <ContactSection />
-      <Footer />
     </main>
   );
 }
