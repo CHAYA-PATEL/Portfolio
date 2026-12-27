@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: darkgrey;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+body {
+  background-color: darkgrey;
+  color: rgb(21, 22, 22);
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  margin-top: 2%;
+}
+
+.navbar ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  text-transform: uppercase;
+  background-color: #808080b0;
+}
+
+.navbar ul li {
+  padding: 1% 2%;
+  font-size: larger;
+  color: rgba(0, 0, 0, 0.584);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar ul li:hover {
+  color: darkgrey;
+}
+
+/* Hero Section */
+.hero {
+  width: 90%;
+  margin: 13% auto 20% auto;
+  text-align: center;
+}
+
+.nameHeader {
+  font-size: clamp(2.5rem, 6vw, 90px);
+  font-family: fantasy;
+  color: darkslateblue;
+}
+
+.nameGreeting {
+  color: rgb(21, 22, 22);
+  font-family: fantasy;
+}
+
+.heroBio {
+  font-size: x-large;
+  padding: 12px 60px 0 60px;
+  color: grey;
+}
+
+/* Competencies Section */
+.qualifica {
+  min-height: 250px;
+  margin-top: 10%;
+  background-color: #808080b0;
+  color: rgb(72, 69, 69);
+  padding: 2% 4%;
+  display: flex;
+  gap: 2%;
+  align-items: flex-start;
+}
+
+.qualifica .acade {
+  flex: 3;
+  margin-top: 2%;
+}
+
+.qualifica .skills {
+  flex: 2;
+  margin-top: 2%;
+  border-left: 2px solid rgba(72, 69, 69, 0.478);
+  padding-left: 3%;
+}
+
+.qualifica h3 {
+  font-weight: 600;
+  font-size: large;
+  color: rgba(0, 0, 0, 0.584);
+  margin-bottom: 8px;
+}
+
+.qualifica ul {
+  list-style-type: none;
+}
+
+.qualifica li {
+  padding: 3px 0;
+  font-size: large;
+}
+
+/* Contact Section */
+.contact {
+  margin-top: 6%;
+  display: flex;
+}
+
+.formHere {
+  width: 60%;
+  padding: 8% 12%;
+  background-color: #808080b0;
+}
+
+.formHere input,
+.formHere textarea {
+  padding: 3%;
+  margin: 2% 0;
+  width: 100%;
+  background-color: darkgrey;
+  border-style: none;
+  outline: none;
+  font-size: large;
+  font-family: inherit;
+  color: rgb(21, 22, 22);
+}
+
+.formHere input::placeholder,
+.formHere textarea::placeholder {
+  font-size: large;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.formSubmitWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.formHere button {
+  padding: 2%;
+  margin: 2%;
+  width: 30%;
+  min-width: 120px;
+  background-color: darkgrey;
+  font-size: large;
+  border-radius: 24px;
+  color: rgba(0, 0, 0, 0.584);
+  border: 2px solid #808080b0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.formHere button:hover {
+  background-color: rgba(0, 0, 0, 0.584);
+  color: darkgrey;
+}
+
+.formFeedback {
+  margin-top: 12px;
+  text-align: center;
+  font-size: medium;
+  color: rgb(21, 22, 22);
+  font-weight: 600;
+}
+
+.faviconHere {
+  width: 40%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.socialLinks {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+.socialLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialLinks img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.socialLinks img:hover {
+  transform: scale(1.08);
+}
+
+/* Footer */
+.footer p {
+  text-align: center;
+  color: rgb(72, 69, 69);
+  font-size: large;
+  padding: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar ul {
+    justify-content: center;
+  }
+
+  .navbar ul li {
+    padding: 12px 16px;
+  }
+
+  .heroBio {
+    padding: 12px 16px 0 16px;
+    font-size: large;
+  }
+
+  .qualifica {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .qualifica .skills {
+    border-left: none;
+    border-top: 2px solid rgba(72, 69, 69, 0.478);
+    padding-left: 0;
+    padding-top: 16px;
+    width: 100%;
+  }
+
+  .contact {
+    flex-direction: column;
+  }
+
+  .formHere,
+  .faviconHere {
+    width: 100%;
+  }
+
+  .faviconHere {
+    justify-content: center;
+    padding: 24px 0;
+  }
+}

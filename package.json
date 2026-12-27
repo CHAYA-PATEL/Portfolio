@@ -1,0 +1,36 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Chhaya Patel's Portfolio built with Next.js and React",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChhayaPatel47/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "Chhaya Patel",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ChhayaPatel47/Portfolio/issues"
+  },
+  "homepage": "https://github.com/ChhayaPatel47/Portfolio#readme",
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^6.0.3"
+  }
+}
