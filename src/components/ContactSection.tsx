@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FormEvent, useState } from "react";
+import { PROFILE } from "@/data/resume";
 
 interface ContactFormState {
   name: string;
@@ -30,7 +31,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Gmail",
-    href: "mailto:contact@chhayapatel.dev",
+    href: `mailto:${PROFILE.email}`,
     icon: "/img/gmail.png",
   },
 ];
@@ -106,6 +107,17 @@ export default function ContactSection() {
       </div>
 
       <div className="faviconHere">
+        <div className="contactDetails">
+          <p>{PROFILE.location}</p>
+          <p>
+            <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}>
+              {PROFILE.phone}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          </p>
+        </div>
         <div className="socialLinks">
           {SOCIAL_LINKS.map((link) => (
             <a

@@ -1,32 +1,31 @@
-const ACADEMIC_QUALIFICATIONS = [
-  "Secondary School Certificate (SSC), Maharashtra State Board – 2019",
-  "Higher Secondary Certificate (HSC), Maharashtra State Board – 2021",
-  "Bachelor of Science in Information Technology, Ramniranjan Jhunjhunwala College – 2024",
-];
-
-const TECHNICAL_SKILLS = [
-  "Core Java",
-  "Servlets and JSP",
-  "Spring Boot",
-  "Large Language Models (LLMs) and Generative AI",
-];
+import { CERTIFICATIONS, EDUCATION, SKILL_GROUPS } from "@/data/resume";
 
 export default function Qualifications() {
   return (
     <section id="competencies" className="qualifica">
       <div className="acade">
-        <h3>Academic Qualifications</h3>
+        <h3>Education &amp; Certifications</h3>
+        <ul className="eduList">
+          {EDUCATION.map((item) => (
+            <li key={item.degree}>
+              <strong>{item.degree}</strong> — {item.details}
+            </li>
+          ))}
+        </ul>
+        <h3 className="subHeading">Certifications</h3>
         <ul>
-          {ACADEMIC_QUALIFICATIONS.map((item) => (
-            <li key={item}>{item}</li>
+          {CERTIFICATIONS.map((cert) => (
+            <li key={cert}>{cert}</li>
           ))}
         </ul>
       </div>
       <div className="skills">
         <h3>Technical Skills</h3>
-        <ul>
-          {TECHNICAL_SKILLS.map((skill) => (
-            <li key={skill}>{skill}</li>
+        <ul className="skillList">
+          {SKILL_GROUPS.map((group) => (
+            <li key={group.category}>
+              <strong>{group.category}:</strong> {group.items.join(", ")}
+            </li>
           ))}
         </ul>
       </div>

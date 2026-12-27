@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { PROFILE } from "@/data/resume";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chhaya's Profile",
-  description:
-    "Portfolio of Chhaya Patel — Software Developer in Mumbai exploring LLM and Generative AI applications.",
+  title: `${PROFILE.name} | Software Developer`,
+  description: PROFILE.summary,
 };
 
 export default function RootLayout({

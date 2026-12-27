@@ -27,6 +27,7 @@ body {
   padding: 0;
   overflow: hidden;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   text-transform: uppercase;
   background-color: #808080b0;
@@ -52,12 +53,13 @@ body {
 /* Hero Section */
 .hero {
   width: 90%;
-  margin: 13% auto 20% auto;
+  max-width: 1000px;
+  margin: 8% auto 10% auto;
   text-align: center;
 }
 
 .nameHeader {
-  font-size: clamp(2.5rem, 6vw, 90px);
+  font-size: clamp(2.5rem, 6vw, 84px);
   font-family: fantasy;
   color: darkslateblue;
 }
@@ -67,41 +69,65 @@ body {
   font-family: fantasy;
 }
 
-.heroBio {
+.heroTagline {
+  margin-top: 10px;
   font-size: x-large;
-  padding: 12px 60px 0 60px;
-  color: grey;
+  font-weight: 600;
+  color: rgb(44, 44, 44);
+}
+
+.heroMeta {
+  margin-top: 8px;
+  font-size: large;
+  color: rgb(62, 62, 62);
+}
+
+.heroMeta a {
+  color: darkslateblue;
+  text-decoration: none;
+}
+
+.heroMeta a:hover {
+  text-decoration: underline;
+}
+
+.heroBio {
+  font-size: large;
+  line-height: 1.6;
+  padding: 18px 32px 0 32px;
+  color: rgb(58, 58, 58);
 }
 
 /* Competencies Section */
 .qualifica {
-  min-height: 250px;
-  margin-top: 10%;
+  margin-top: 6%;
   background-color: #808080b0;
-  color: rgb(72, 69, 69);
-  padding: 2% 4%;
+  color: rgb(50, 48, 48);
+  padding: 3% 4%;
   display: flex;
-  gap: 2%;
+  gap: 3%;
   align-items: flex-start;
 }
 
 .qualifica .acade {
-  flex: 3;
-  margin-top: 2%;
+  flex: 1;
 }
 
 .qualifica .skills {
-  flex: 2;
-  margin-top: 2%;
+  flex: 1.2;
   border-left: 2px solid rgba(72, 69, 69, 0.478);
   padding-left: 3%;
 }
 
 .qualifica h3 {
-  font-weight: 600;
-  font-size: large;
-  color: rgba(0, 0, 0, 0.584);
-  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: x-large;
+  color: rgba(0, 0, 0, 0.72);
+  margin-bottom: 10px;
+}
+
+.qualifica .subHeading {
+  margin-top: 20px;
 }
 
 .qualifica ul {
@@ -109,8 +135,77 @@ body {
 }
 
 .qualifica li {
-  padding: 3px 0;
+  padding: 5px 0;
   font-size: large;
+  line-height: 1.45;
+}
+
+/* Experience & Projects Sections */
+.resumeSection {
+  width: 90%;
+  max-width: 1100px;
+  margin: 5% auto 0 auto;
+}
+
+.sectionTitle {
+  font-size: xx-large;
+  color: darkslateblue;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardGrid {
+  display: grid;
+  gap: 20px;
+}
+
+.cardGrid.twoCol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resumeCard {
+  background-color: #808080b0;
+  padding: 24px 28px;
+  border-left: 4px solid darkslateblue;
+  color: rgb(35, 35, 35);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.cardHeader h3 {
+  font-size: x-large;
+  color: rgb(21, 22, 22);
+}
+
+.cardSub {
+  margin-top: 4px;
+  font-size: medium;
+  font-weight: 600;
+  color: darkslateblue;
+}
+
+.cardPeriod {
+  font-size: medium;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+.bulletList {
+  padding-left: 20px;
+}
+
+.bulletList li {
+  margin-bottom: 6px;
+  font-size: large;
+  line-height: 1.45;
 }
 
 /* Contact Section */
@@ -121,7 +216,7 @@ body {
 
 .formHere {
   width: 60%;
-  padding: 8% 12%;
+  padding: 6% 10%;
   background-color: #808080b0;
 }
 
@@ -180,9 +275,27 @@ body {
 .faviconHere {
   width: 40%;
   display: flex;
+  flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
-  padding: 24px;
+  gap: 18px;
+  padding: 32px;
+}
+
+.contactDetails {
+  text-align: right;
+  font-size: large;
+  line-height: 1.6;
+  color: rgb(44, 44, 44);
+}
+
+.contactDetails a {
+  color: darkslateblue;
+  text-decoration: none;
+}
+
+.contactDetails a:hover {
+  text-decoration: underline;
 }
 
 .socialLinks {
@@ -225,12 +338,11 @@ body {
   }
 
   .navbar ul li {
-    padding: 12px 16px;
+    padding: 12px 14px;
   }
 
   .heroBio {
-    padding: 12px 16px 0 16px;
-    font-size: large;
+    padding: 16px 8px 0 8px;
   }
 
   .qualifica {
@@ -247,6 +359,14 @@ body {
     width: 100%;
   }
 
+  .cardGrid.twoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+  }
+
   .contact {
     flex-direction: column;
   }
@@ -257,7 +377,11 @@ body {
   }
 
   .faviconHere {
-    justify-content: center;
-    padding: 24px 0;
+    align-items: center;
+    padding: 24px 16px;
+  }
+
+  .contactDetails {
+    text-align: center;
   }
 }
