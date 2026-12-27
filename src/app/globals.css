@@ -209,89 +209,43 @@ body {
 }
 
 /* Contact Section */
-.contact {
-  margin-top: 6%;
-  display: flex;
+.contactWrap {
+  margin-bottom: 2%;
 }
 
-.formHere {
-  width: 60%;
-  padding: 6% 10%;
+.contactCard {
   background-color: #808080b0;
+  border-left: 4px solid darkslateblue;
+  border-radius: 10px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.formHere input,
-.formHere textarea {
-  padding: 3%;
-  margin: 2% 0;
-  width: 100%;
-  background-color: darkgrey;
-  border-style: none;
-  outline: none;
-  font-size: large;
-  font-family: inherit;
-  color: rgb(21, 22, 22);
+.contactInfo .sectionTitle {
+  margin-bottom: 10px;
 }
 
-.formHere input::placeholder,
-.formHere textarea::placeholder {
-  font-size: large;
-  color: rgba(0, 0, 0, 0.5);
-}
-
-.formSubmitWrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 8px;
-}
-
-.formHere button {
-  padding: 2%;
-  margin: 2%;
-  width: 30%;
-  min-width: 120px;
-  background-color: darkgrey;
-  font-size: large;
-  border-radius: 24px;
-  color: rgba(0, 0, 0, 0.584);
-  border: 2px solid #808080b0;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.formHere button:hover {
-  background-color: rgba(0, 0, 0, 0.584);
-  color: darkgrey;
-}
-
-.formFeedback {
-  margin-top: 12px;
-  text-align: center;
+.contactLead {
   font-size: medium;
-  color: rgb(21, 22, 22);
-  font-weight: 600;
-}
-
-.faviconHere {
-  width: 40%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 18px;
-  padding: 32px;
+  line-height: 1.5;
+  color: rgb(44, 44, 44);
+  margin-bottom: 18px;
 }
 
 .contactDetails {
-  text-align: right;
-  font-size: large;
-  line-height: 1.6;
-  color: rgb(44, 44, 44);
+  font-size: medium;
+  line-height: 1.65;
+  color: rgb(35, 35, 35);
+  margin-bottom: 18px;
 }
 
 .contactDetails a {
   color: darkslateblue;
   text-decoration: none;
+  font-weight: 600;
 }
 
 .contactDetails a:hover {
@@ -300,27 +254,92 @@ body {
 
 .socialLinks {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
-.socialLinks a {
+.socialBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.socialLinks img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
+.socialBtn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: rgba(215, 215, 215, 0.72);
+  border: 1px solid rgba(72, 69, 69, 0.25);
+  border-radius: 8px;
+  outline: none;
+  font-size: medium;
+  font-family: inherit;
+  color: rgb(21, 22, 22);
+  resize: vertical;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  border-color: darkslateblue;
+  background-color: rgba(232, 232, 232, 0.9);
+}
+
+.contactForm input::placeholder,
+.contactForm textarea::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.contactForm button {
+  padding: 10px 24px;
+  background-color: darkslateblue;
+  color: #f4f4f4;
+  font-size: medium;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.socialLinks img:hover {
-  transform: scale(1.08);
+.contactForm button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.formFeedback {
+  font-size: small;
+  color: rgb(21, 22, 22);
+  font-weight: 600;
 }
 
 /* Footer */
@@ -367,21 +386,13 @@ body {
     flex-direction: column;
   }
 
-  .contact {
-    flex-direction: column;
+  .contactCard {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
   }
 
-  .formHere,
-  .faviconHere {
-    width: 100%;
-  }
-
-  .faviconHere {
-    align-items: center;
-    padding: 24px 16px;
-  }
-
-  .contactDetails {
-    text-align: center;
+  .formRow {
+    grid-template-columns: 1fr;
   }
 }

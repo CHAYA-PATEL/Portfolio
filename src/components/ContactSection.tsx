@@ -54,85 +54,93 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="contact">
-      <div className="formHere">
-        <form onSubmit={handleSubmit}>
-          <div>
+    <section id="contact" className="resumeSection contactWrap">
+      <div className="contactCard">
+        <div className="contactInfo">
+          <h2 className="sectionTitle">Get in Touch</h2>
+          <p className="contactLead">
+            Open to software development roles, full-stack projects, and AI
+            automation collaborations.
+          </p>
+
+          <div className="contactDetails">
+            <p>{PROFILE.location}</p>
+            <p>
+              <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}>
+                {PROFILE.phone}
+              </a>
+            </p>
+            <p>
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            </p>
+          </div>
+
+          <div className="socialLinks">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  link.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                aria-label={link.name}
+                title={link.name}
+                className="socialBtn"
+              >
+                <Image
+                  src={link.icon}
+                  alt={link.name}
+                  width={26}
+                  height={26}
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <form className="contactForm" onSubmit={handleSubmit}>
+          <div className="formRow">
             <input
               type="text"
-              placeholder="Enter Your Name"
+              placeholder="Your Name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               aria-label="Name"
             />
-          </div>
-          <div>
             <input
               type="email"
-              placeholder="Enter Your Email"
+              placeholder="Your Email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               aria-label="Email"
             />
           </div>
-          <div>
-            <input
-              type="tel"
-              placeholder="Enter Your Phone No."
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              aria-label="Phone Number"
-            />
+          <input
+            type="tel"
+            placeholder="Phone Number (optional)"
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            aria-label="Phone Number"
+          />
+          <textarea
+            rows={3}
+            placeholder="Message or Project Description"
+            value={form.description}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            aria-label="Description"
+          />
+          <div className="formActions">
+            <button type="submit">Send Message</button>
+            {submittedMessage && (
+              <p className="formFeedback" role="status">
+                {submittedMessage}
+              </p>
+            )}
           </div>
-          <div>
-            <input
-              type="text"
-              placeholder="Enter Description"
-              value={form.description}
-              onChange={(e) =>
-                setForm({ ...form, description: e.target.value })
-              }
-              aria-label="Description"
-            />
-          </div>
-          <div className="formSubmitWrap">
-            <button type="submit">Send</button>
-          </div>
-          {submittedMessage && (
-            <p className="formFeedback" role="status">
-              {submittedMessage}
-            </p>
-          )}
         </form>
-      </div>
-
-      <div className="faviconHere">
-        <div className="contactDetails">
-          <p>{PROFILE.location}</p>
-          <p>
-            <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}>
-              {PROFILE.phone}
-            </a>
-          </p>
-          <p>
-            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          </p>
-        </div>
-        <div className="socialLinks">
-          {SOCIAL_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                link.href.startsWith("http") ? "noopener noreferrer" : undefined
-              }
-              aria-label={link.name}
-            >
-              <Image src={link.icon} alt={link.name} width={44} height={44} />
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
