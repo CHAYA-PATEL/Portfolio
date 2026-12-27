@@ -347,6 +347,33 @@ body {
   margin-right: auto;
 }
 
+/* Scroll to Top Button */
+.scrollTopBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(72, 61, 139, 0.85);
+  backdrop-filter: blur(8px);
+  color: #f4f4f4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scrollTopBtn:hover {
+  transform: translateY(-2px);
+  background: darkslateblue;
+  box-shadow: 0 6px 18px rgba(72, 61, 139, 0.4);
+}
+
 /* Footer */
 .footer p {
   text-align: center;

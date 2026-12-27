@@ -4,6 +4,7 @@ import Qualifications from "@/components/Qualifications";
 import ExperienceSection from "@/components/ExperienceSection";
 // import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
+import ScrollToTop from "@/components/ScrollToTop";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <ExperienceSection />
       {/* <ProjectsSection /> */}
       <ContactSection />
+      <ScrollToTop />
     </main>
   );
 }

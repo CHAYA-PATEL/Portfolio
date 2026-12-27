@@ -21,12 +21,12 @@ const INITIAL_FORM: ContactFormState = {
 const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com",
+    href: "https://www.linkedin.com/in/chhaya-patel-307656265/",
     icon: "/img/linkedin.png",
   },
   {
     name: "GitHub",
-    href: "https://github.com/ChhayaPatel47",
+    href: "https://github.com/CHAYA-PATEL",
     icon: "/img/github.png",
   },
   {
