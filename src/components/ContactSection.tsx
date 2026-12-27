@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "GitHub",
-    href: "https://github.com/ChhayaPatel47",
+    href: "https://github.com/CHAYA-PATEL",
     icon: "/img/github.png",
   },
   {

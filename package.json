@@ -17,9 +17,9 @@
   "author": "Chhaya Patel",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/ChhayaPatel47/Portfolio/issues"
+    "url": "https://github.com/CHAYA-PATEL/Portfolio/issues"
   },
-  "homepage": "https://github.com/ChhayaPatel47/Portfolio#readme",
+  "homepage": "https://github.com/CHAYA-PATEL/Portfolio#readme",
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.3.1",

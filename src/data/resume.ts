@@ -25,12 +25,12 @@ export interface EducationItem {
 
 export const PROFILE = {
   name: "Chhaya Patel",
-  tagline: "Software Developer | Java | Spring Boot | Python | React/Next.js",
+  tagline: "Software Developer | Java | Spring Boot | Python | Gen AI, LLM & Agentic AI",
   location: "Thane, Maharashtra",
   phone: "+91 9321586478",
   email: "chhayapatel7022@gmail.com",
   summary:
-    "Software Developer with over 2 years of experience building and maintaining web applications using Java, Spring Boot, Python, REST APIs, SQL, React/Next.js, MySQL and MongoDB. Currently working at NETSPIDER INFOTECH INDIA LIMITED (NIIL), Ghatkopar, Mumbai, contributing to software development and automation using Git, Docker, Hugging Face and AI-assisted development tools including Claude. Contributed to a government welfare portal and a document scanning & verification system. B.Sc. in Information Technology (8.91 CGPA); currently pursuing M.Sc. in Data Science & Artificial Intelligence.",
+    "Software Developer with over 2 years of experience building and maintaining web applications using Java, Spring Boot, Python, REST APIs, SQL, Gen AI, LLMs, Agentic AI, MySQL and MongoDB. Currently working at NETSPIDER INFOTECH INDIA LIMITED (NIIL), Ghatkopar, Mumbai, contributing to software development and automation using Git, Docker, Hugging Face and AI-assisted development tools including Claude. Contributed to a government welfare portal and a document scanning & verification system. B.Sc. in Information Technology (8.91 CGPA); currently pursuing M.Sc. in Data Science & Artificial Intelligence.",
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -44,7 +44,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Frontend",
-    items: ["React", "Next.js", "HTML", "CSS"],
+    items: ["HTML", "CSS"],
   },
   {
     category: "Databases",
@@ -64,8 +64,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: "AI Tools",
+    category: "Gen AI & AI Tools",
     items: [
+      "Generative AI",
+      "LLMs",
+      "Agentic AI",
       "Claude",
       "Hugging Face",
       "AI-assisted development and code automation",
