@@ -54,7 +54,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="resumeSection contactWrap">
+    <section id="contact" className="contactWrap">
       <div className="contactCard">
         <div className="contactInfo">
           <h2 className="sectionTitle">Get in Touch</h2>
